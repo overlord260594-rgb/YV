@@ -1,0 +1,54 @@
+{
+  "name": "uchet-vremeni",
+  "version": "2.11.0",
+  "description": "Приложение для учёта времени инженеров-конструкторов",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win portable dir"
+  },
+  "author": "Волков Евгений Владимирович",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.0.0"
+  },
+  "dependencies": {
+    "chart.js": "^4.4.0",
+    "electron-store": "^8.1.0",
+    "exceljs": "^4.4.0",
+    "flatpickr": "^4.6.13",
+    "pdf-lib": "^1.17.1",
+    "sql.js": "^1.14.1",
+    "tailwindcss": "^3.4.0",
+    "xlsx": "^0.18.5"
+  },
+  "build": {
+    "appId": "com.volkov.uchetvremeni",
+    "productName": "Учёт времени",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "migrations.js",
+      "sync-queue.js",
+      "backup-manager.js",
+      "index.html",
+      "styles.css",
+      "icon.ico",
+      "src/**/*",
+      "vendor/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "portable",
+        "dir"
+      ],
+      "icon": "icon.ico"
+    },
+    "asar": false
+  }
+}
